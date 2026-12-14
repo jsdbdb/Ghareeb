@@ -1,31 +1,34 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ghareeb: chat with an Iraqi stranger</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<title>غريب: دردش مع غريب عراقي</title>
+<meta name="description" content="دردشة نصية مجهولة وعشوائية مع غريب عراقي.">
+<meta property="og:title" content="غريب">
+<meta property="og:description" content="دردشة نصية مجهولة وعشوائية مع غريب عراقي.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e1b33;--panel:#15264a;--them:#1d3260;--sand:#efe3c8;--mute:#9fb0d0;--gold:#d9a441;--ink:#1a1305}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--sand);font:16px/1.55 'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{background:var(--bg);color:var(--sand);font:16px/1.6 'Cairo',system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #243a68}
-h1{font:700 26px 'Bricolage Grotesque',system-ui,sans-serif;margin:0;color:var(--gold)}
+h1{font:700 26px 'Cairo',system-ui,sans-serif;margin:0;color:var(--gold)}
 #count{color:var(--mute);font-size:14px}
 main{flex:1;display:flex;flex-direction:column;min-height:0;max-width:640px;width:100%;margin:0 auto}
 #home{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:28px}
 #home p{margin:0;color:var(--mute);max-width:34ch}
-#home h2{font:700 36px/1.15 'Bricolage Grotesque',system-ui,sans-serif;margin:0}
+#home h2{font:700 34px/1.25 'Cairo',system-ui,sans-serif;margin:0}
 #log{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .m{max-width:80%;padding:8px 14px;border-radius:16px;overflow-wrap:anywhere;white-space:pre-wrap}
-.me{align-self:flex-end;background:var(--gold);color:var(--ink);border-bottom-right-radius:4px}
-.them{align-self:flex-start;background:var(--them);border-bottom-left-radius:4px}
+.me{align-self:flex-start;background:var(--gold);color:var(--ink);border-end-start-radius:4px}
+.them{align-self:flex-end;background:var(--them);border-end-end-radius:4px}
 .sys{align-self:center;color:var(--mute);font-size:14px;text-align:center}
 #typing{height:22px;padding:0 20px;color:var(--mute);font-size:13px}
 form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid #243a68}
 input{flex:1;min-width:0;background:var(--panel);border:1px solid #2b4379;color:var(--sand);border-radius:12px;padding:12px 14px;font:inherit}
-button{font:700 16px 'DM Sans',sans-serif;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--gold);color:var(--ink)}
+button{font:700 16px 'Cairo',sans-serif;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--gold);color:var(--ink)}
 button.alt{background:var(--panel);color:var(--sand);border:1px solid #2b4379}
 button:focus-visible,input:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
 #bar{display:flex;gap:8px;padding:0 14px 12px}
@@ -37,22 +40,22 @@ body[data-s=ended] #stop{display:none}
 </style>
 </head>
 <body data-s="idle">
-<header><h1>Ghareeb</h1><span id="count"></span></header>
+<header><h1>غريب</h1><span id="count"></span></header>
 <main>
   <section id="home">
-    <h2>Chat with an Iraqi stranger</h2>
-    <p>Text only. No names, no photos. You get matched at random with someone in Iraq, and you can switch to a new person any time. You must be 18 or older.</p>
-    <button id="start">Find a stranger</button>
+    <h2>دردش مع غريب عراقي</h2>
+    <p>نصوص فقط. بدون أسماء، بدون صور. يتم ربطك عشوائياً بشخص داخل العراق، ويمكنك التبديل لشخص جديد في أي وقت. يجب أن يكون عمرك 18 عاماً أو أكثر.</p>
+    <button id="start">ابحث عن غريب</button>
   </section>
   <section id="chat" style="display:contents">
     <div id="log" aria-live="polite"></div>
     <div id="typing"></div>
     <form id="f" autocomplete="off">
-      <input id="t" maxlength="500" placeholder="Type a message..." aria-label="Your message">
-      <button>Send</button>
+      <input id="t" maxlength="500" placeholder="اكتب رسالة..." aria-label="رسالتك">
+      <button>إرسال</button>
     </form>
   </section>
-  <div id="bar"><button class="alt" id="stop">Leave</button><button id="next">Next</button></div>
+  <div id="bar"><button class="alt" id="stop">مغادرة</button><button id="next">التالي</button></div>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -66,14 +69,14 @@ function connect(){
   ws.onopen=()=>tx({t:'find'});
   ws.onmessage=e=>{
     const m=JSON.parse(e.data);
-    if(m.t==='count')$('#count').textContent=m.n+' online';
-    else if(m.t==='waiting'){show('waiting');add('sys','Looking for a stranger...')}
-    else if(m.t==='matched'){log.textContent='';show('chat');add('sys','You are connected to a stranger. Say hi!');inp.focus()}
+    if(m.t==='count')$('#count').textContent=m.n+' متصل';
+    else if(m.t==='waiting'){show('waiting');add('sys','جاري البحث عن غريب...')}
+    else if(m.t==='matched'){log.textContent='';show('chat');add('sys','تم ربطك بغريب. قل مرحباً!');inp.focus()}
     else if(m.t==='msg'){typing.textContent='';add('them',m.text)}
-    else if(m.t==='typing'){typing.textContent='Stranger is typing...';clearTimeout(tt);tt=setTimeout(()=>typing.textContent='',2000)}
-    else if(m.t==='ended'){typing.textContent='';add('sys','The stranger left the chat.');show('ended')}
+    else if(m.t==='typing'){typing.textContent='الغريب يكتب...';clearTimeout(tt);tt=setTimeout(()=>typing.textContent='',2000)}
+    else if(m.t==='ended'){typing.textContent='';add('sys','غادر الغريب الدردشة.');show('ended')}
   };
-  ws.onclose=()=>{if(document.body.dataset.s!=='idle'){add('sys','Connection failed. This site only works from inside Iraq.');show('ended')}};
+  ws.onclose=()=>{if(document.body.dataset.s!=='idle'){add('sys','فشل الاتصال. هذا الموقع يعمل من داخل العراق فقط.');show('ended')}};
 }
 function find(){
   log.textContent='';typing.textContent='';show('waiting');
